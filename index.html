@@ -810,7 +810,8 @@ footer a:hover,footer a:focus-visible{color:var(--blue);border-bottom-color:var(
       <p class="romaji">★NORIKUN-MUSIC-PLAZA★</p>
       <a class="support" href="https://ofuse.me/norikun7" target="_blank" rel="noopener">☕のりくんにひとこと＆投げ銭を送る</a>
     </div>
-    <p class="lede">生成AIのGoogle Flow MusicとSunoで対話し、イメージを伝え曲(歌詞)にしてます。きれいなサウンドが好きです。洋楽や邦楽、New Music(曲のみ)、ミュージックビデオ、TikTokピックアップ動画に分けてます。聴いてください。直接曲のタイトルをタップ(クリック)を押しても再生できます。お気に入りの曲があればその右側にあるハートマークをタップ(クリック)してください。<strong>もう一度押すとハートが金色になり、「最上級のお気に入り」になります。</strong>「お気に入り」だけ、「最上級」だけ、と分けて再生する機能があります。また、スポーツ等(ジョギング)でも曲名が分るように再生前にタイトルを読み上げる(男性・女性)機能を追加しました💙<strong>曲名のうしろの金色の★は、のりくんが選んだ最上級のお気に入りです。「曲の表示」や「再生方法」から、その曲だけを聴くこともできます。</strong></p>
+    <p class="lede">生成AIのGoogle Flow MusicとSunoで対話し、イメージを伝え曲(歌詞)にしてます。きれいなサウンドが好きです。洋楽や邦楽、New Music(曲のみ)、ミュージックビデオ、TikTokピックアップ動画に分けてます。聴いてください。直接曲のタイトルをタップ(クリック)を押しても再生できます。お気に入りの曲があればその右側にあるハートマークをタップ(クリック)してください。<strong>もう一度押すとハートが金色になり、「最上級のお気に入り」になります。</strong>「お気に入り」だけ、「最上級」だけ、と分けて再生する機能があります。また、スポーツ等(ジョギング)でも曲名が分るように再生前にタイトルを読み上げる(男性・女性)機能を追加しました💙</p>
+    <p class="lede" id="noriNote" hidden>★<strong>のりくんの最上級のお気に入り</strong>★　曲名のうしろに<span class="nori">★</span>が付いている<strong id="noriNum"></strong>は、たくさんの曲の中から、のりくんが「これはぜひ聴いてほしい」と選んだ最上級のお気に入りです。「曲の表示」で<strong>「のりくんの最上級」</strong>を選ぶとその曲だけが並びます。「再生方法」で選べば、続けて聴けます💛</p>
     <p class="lede aside">(※背景色は青色と桃色の2パターン選べます(配色をタップ(クリック)願います))</p>
     <p class="lede notice">お知らせ‼【こちらのサイトは、今までと同様2027年も無料でご覧いただけます】</p>
     <p class="lede">こちらもよろしくお願いします。→<a href="https://www.flowmusic.app/Norikun" target="_blank" rel="noopener">のりくんの Flow Music ページ</a>へ</p>
@@ -932,7 +933,7 @@ footer a:hover,footer a:focus-visible{color:var(--blue);border-bottom-color:var(
       <a href="https://store.line.me/stickershop/author/6249492/ja" target="_blank" rel="noopener">のりくんのLINEスタンプ</a>
     </nav>
     <p class="by">made with <span class="heart">♥</span> by norikun</p>
-    <p class="ver">版 2026.12.19-e</p>
+    <p class="ver">版 2026.12.19-f</p>
   </footer>
 </div>
 
@@ -1312,6 +1313,14 @@ function heartToast(st){
 /* のりくんが選んだ曲（picks.js）。無ければ空のまま、見た目は今までどおり */
 const NORI = new Set(Array.isArray(window.NORIKUN_PICKS) ? window.NORIKUN_PICKS : []);
 const NORI_STAR = '<span class="nori" title="のりくんの最上級" aria-label="のりくんの最上級">★</span>';
+/* 説明文は、picks.js があるときだけ出す。曲数も自動で入れる */
+(function(){
+  const note = document.getElementById("noriNote");
+  const num  = document.getElementById("noriNum");
+  if(!note || !NORI.size) return;
+  if(num) num.textContent = NORI.size + "曲";
+  note.hidden = false;
+})();
 
 /* --- リストを組み立てる --- */
 const FLAT = [];
