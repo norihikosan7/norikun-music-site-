@@ -891,7 +891,7 @@ footer a:hover,footer a:focus-visible{color:var(--blue);border-bottom-color:var(
       </div>
       <span class="favcount" id="favCount" hidden></span>
     </div>
-    <div id="expbox">
+    <div id="expbox" hidden>
       <button type="button" id="expbtn">★ 最上級を書き出す</button>
       <p id="expmsg" hidden></p>
       <textarea id="exptext" rows="12" readonly hidden></textarea>
@@ -933,7 +933,7 @@ footer a:hover,footer a:focus-visible{color:var(--blue);border-bottom-color:var(
       <a href="https://store.line.me/stickershop/author/6249492/ja" target="_blank" rel="noopener">のりくんのLINEスタンプ</a>
     </nav>
     <p class="by">made with <span class="heart">♥</span> by norikun</p>
-    <p class="ver">版 2026.12.19-f</p>
+    <p class="ver">版 2026.12.19-g</p>
   </footer>
 </div>
 
@@ -4459,10 +4459,25 @@ const CAMPAIGNS = [
   });
 })();
 
-/* === 最上級の書き出し（のりくん用・一時的） === */
+/* === 最上級の書き出し（のりくん専用。ふだんは隠してある） ===
+   出し方は2通り。URL のうしろに ?nori を付けるか、
+   いちばん下の版番号を5回つづけてタップする。 */
 (function(){
+  const box = document.getElementById("expbox");
   const btn = document.getElementById("expbtn");
-  if(!btn) return;
+  if(!box || !btn) return;
+  const show = () => { box.hidden = false; box.scrollIntoView({block:"center", behavior:"smooth"}); };
+  if(/[?&]nori\b/.test(location.search)) box.hidden = false;
+  const ver = document.querySelector(".ver");
+  if(ver){
+    let n = 0, t = 0;
+    ver.style.cursor = "default";
+    ver.addEventListener("click", () => {
+      clearTimeout(t); n++;
+      t = setTimeout(() => { n = 0; }, 1200);
+      if(n >= 5){ n = 0; show(); }
+    });
+  }
   const ta  = document.getElementById("exptext");
   const msg = document.getElementById("expmsg");
   function titleOf(t){ return t.title + (t.sub ? " " + t.sub : ""); }
