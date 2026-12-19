@@ -7,6 +7,9 @@
 <meta name="description" content="のりくんが Google Flow Music でつくった曲を置いているページ。洋楽と邦楽に分けて公開しています。">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#16537F">
+<!-- のりくんが選んだ曲の一覧。picks.js が無くても普通に動く -->
+<script>window.NORIKUN_PICKS = [];</script>
+<script src="picks.js" onerror="void 0"></script>
 <script>
 /* 選んでいた配色を、画面が出る前に当てておく（ちらつき防止） */
 (function(){
@@ -389,6 +392,13 @@ input[type=range]:focus-visible{outline:1px solid var(--blue);outline-offset:3px
 .favcount .fgold b{color:#A97C06}
 .favcount b{font-size:13.5px;font-weight:800;color:var(--blue);margin-left:3px}
 .favcount .fcc{margin-right:2px}
+#expbox{margin-top:10px}
+#expbtn{font:inherit;font-size:13.5px;padding:7px 13px;border:1px solid var(--blue);
+  border-radius:10px;background:transparent;color:var(--blue);cursor:pointer}
+#expbtn:hover{background:rgba(22,83,127,.07)}
+#expmsg{font-size:13px;color:var(--mist);margin:7px 0 0}
+#exptext{width:100%;max-width:36em;margin-top:7px;font-size:12.5px;line-height:1.5;
+  border:1px solid var(--line);border-radius:8px;padding:8px}
 .favcount .fcs{margin:0 3px;color:var(--mist2);font-weight:600}
 .favcount .fci{display:inline-flex;align-items:baseline}
 .favcount .fsh{display:none}
@@ -649,6 +659,9 @@ body.noscroll{overflow:hidden}
    副題だけで1行に収まらないほど長いときは、そのときだけ中で折り返す。 */
 .t-sub{font-family:var(--gothic);font-size:12px;color:var(--mist);font-weight:400;margin-left:.5em;
   display:inline-block;vertical-align:baseline}
+/* のりくんが選んだ曲の印。自分で押すハートとは別物なので、金色の★にする */
+.nori{color:#C8960B;font-size:12.5px;margin-left:.45em;letter-spacing:0;
+  display:inline-block;vertical-align:baseline}
 .t-time{font-variant-numeric:tabular-nums;color:var(--mist);font-size:13px}
 li.on{background:var(--rowon);box-shadow:inset 3px 0 0 var(--blue)}
 li.on .track{padding-left:12px}
@@ -797,9 +810,9 @@ footer a:hover,footer a:focus-visible{color:var(--blue);border-bottom-color:var(
       <p class="romaji">★NORIKUN-MUSIC-PLAZA★</p>
       <a class="support" href="https://ofuse.me/norikun7" target="_blank" rel="noopener">☕のりくんにひとこと＆投げ銭を送る</a>
     </div>
-    <p class="lede">生成AIのGoogle Flow Musicで対話し、イメージを伝え曲(歌詞)にしてます。きれいなサウンドが好きです。洋楽や邦楽、New Music(曲のみ)、ミュージックビデオ、TikTokピックアップ動画に分けてます。聴いてください。直接曲のタイトルをタップ(クリック)を押しても再生できます。お気に入りの曲があればその右側にあるハートマークをタップ(クリック)してください。<strong>もう一度押すとハートが金色になり、「最上級のお気に入り」になります。</strong>「お気に入り」だけ、「最上級」だけ、と分けて再生する機能があります。また、スポーツ等(ジョギング)でも曲名が分るように再生前にタイトルを読み上げる(男性・女性)機能を追加しました💙</p>
+    <p class="lede">生成AIのGoogle Flow MusicとSunoで対話し、イメージを伝え曲(歌詞)にしてます。きれいなサウンドが好きです。洋楽や邦楽、New Music(曲のみ)、ミュージックビデオ、TikTokピックアップ動画に分けてます。聴いてください。直接曲のタイトルをタップ(クリック)を押しても再生できます。お気に入りの曲があればその右側にあるハートマークをタップ(クリック)してください。<strong>もう一度押すとハートが金色になり、「最上級のお気に入り」になります。</strong>「お気に入り」だけ、「最上級」だけ、と分けて再生する機能があります。また、スポーツ等(ジョギング)でも曲名が分るように再生前にタイトルを読み上げる(男性・女性)機能を追加しました💙<strong>曲名のうしろの金色の★は、のりくんが選んだ最上級のお気に入りです。「曲の表示」や「再生方法」から、その曲だけを聴くこともできます。</strong></p>
     <p class="lede aside">(※背景色は青色と桃色の2パターン選べます(配色をタップ(クリック)願います))</p>
-    <p class="lede notice">お知らせ‼【こちらのサイトは来年2027年より有料版を検討中です(未定)】</p>
+    <p class="lede notice">お知らせ‼【こちらのサイトは、今までと同様2027年も無料でご覧いただけます】</p>
     <p class="lede">こちらもよろしくお願いします。→<a href="https://www.flowmusic.app/Norikun" target="_blank" rel="noopener">のりくんの Flow Music ページ</a>へ</p>
   </header>
 </div>
@@ -877,6 +890,11 @@ footer a:hover,footer a:focus-visible{color:var(--blue);border-bottom-color:var(
       </div>
       <span class="favcount" id="favCount" hidden></span>
     </div>
+    <div id="expbox">
+      <button type="button" id="expbtn">★ 最上級を書き出す</button>
+      <p id="expmsg" hidden></p>
+      <textarea id="exptext" rows="12" readonly hidden></textarea>
+    </div>
   </div>
 </div>
 
@@ -914,7 +932,7 @@ footer a:hover,footer a:focus-visible{color:var(--blue);border-bottom-color:var(
       <a href="https://store.line.me/stickershop/author/6249492/ja" target="_blank" rel="noopener">のりくんのLINEスタンプ</a>
     </nav>
     <p class="by">made with <span class="heart">♥</span> by norikun</p>
-    <p class="ver">版 2026.12.19</p>
+    <p class="ver">版 2026.12.19-e</p>
   </footer>
 </div>
 
@@ -1291,6 +1309,10 @@ function heartToast(st){
   htoastTimer = setTimeout(() => htoastEl.classList.remove("on"), 1100);
 }
 
+/* のりくんが選んだ曲（picks.js）。無ければ空のまま、見た目は今までどおり */
+const NORI = new Set(Array.isArray(window.NORIKUN_PICKS) ? window.NORIKUN_PICKS : []);
+const NORI_STAR = '<span class="nori" title="のりくんの最上級" aria-label="のりくんの最上級">★</span>';
+
 /* --- リストを組み立てる --- */
 const FLAT = [];
 const ROWS = [];
@@ -1361,7 +1383,7 @@ SECTIONS.forEach((sec, si) => {
         <span class="t-cv"><img loading="lazy" decoding="async" alt=""
              src="${coverOf(t)}" onerror="coverMiss(this)"><i class="dot"></i></span>
         <span>
-          <span class="t-title">${t.title}${t.sub ? `<span class="t-sub">${t.sub}</span>` : ""}</span>
+          <span class="t-title">${t.title}${t.sub ? `<span class="t-sub">${t.sub}</span>` : ""}${NORI.has(t.file) ? NORI_STAR : ""}</span>
         </span>
         <span class="t-time">${t.time}</span>
       </button>`;
@@ -1953,12 +1975,15 @@ const QITEMS = [{k:"all", name:"ALL（曲のみ・" + FLAT.length + "曲）"}]
   .concat([{ k:"video",  name:"ミュージックビデオALL（動画" + VIDEOS.length + "本）" },
            { k:"tiktok", name:"TikTokピックアップALL（動画" + TIKTOKS.length + "本）" },
            { k:"one",    name:"1曲再生（連続再生しない）" }]);
+/* のりくんが選んだ曲の印（★）。自分のハートと見分けるため形を変える */
+const NORI_ICON = '<svg viewBox="0 0 24 24" fill="#C8960B" stroke="#A97C06" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.3l2.7 5.6 6.1.9-4.4 4.3 1.1 6.1L12 17.3 6.5 20.2l1.1-6.1L3.2 9.8l6.1-.9z"/></svg>';
 const WITEMS = [
   { k:"fav",     name:"お気に入り",   icon:FAV_ICON  },
   { k:"top",     name:"最上級だけ",   icon:TOP_ICON  },
   { k:"shuffle", name:"ランダム",     icon:SHUF_ICON },
   { k:"loop",    name:"繰り返し",   icon:LOOP_ICON }
 ];
+if(NORI.size) WITEMS.splice(2, 0, { k:"nori", name:"のりくんの最上級", icon:NORI_ICON });
 /* 曲の一覧に何を出すか。再生とは別に、見え方だけを決める */
 const LIST_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>';
 /* 曲の表示のハートは、赤ではなくピンク。再生方法のハートと見分けるため */
@@ -1968,6 +1993,7 @@ const DITEMS = [
   { k:"fav", name:"お気に入り",   icon:PINK_ICON },
   { k:"top", name:"最上級だけ",   icon:TOP_ICON  }
 ];
+if(NORI.size) DITEMS.push({ k:"nori", name:"のりくんの最上級", icon:NORI_ICON });
 
 qList.innerHTML = QITEMS.map(it =>
   `<li role="option" data-k="${it.k}" aria-selected="false"><span>${it.name}</span>${TICK}</li>`).join("");
@@ -1978,7 +2004,7 @@ dList.innerHTML = DITEMS.map(it =>
 
 let queueSec = null, queue = [], qpos = 0, oneShot = false, videoChain = false;
 let videoQueue = [], vqpos = 0;
-let shuffleOn = false, loopOn = false, favOnly = false, topOnly = false;
+let shuffleOn = false, loopOn = false, favOnly = false, topOnly = false, noriOnly = false;
 let showMode = "all";                 // すべて / お気に入り / 最上級だけ
 
 function shuffled(a){
@@ -1998,7 +2024,8 @@ function indicesOf(key){
     if(!r) return out;
     for(let i=r.start;i<r.start+r.len;i++) out.push(i);
   }
-  if(topOnly)      out = out.filter(i => tops.has(FLAT[i].file));
+  if(noriOnly)     out = out.filter(i => NORI.has(FLAT[i].file));
+  else if(topOnly) out = out.filter(i => tops.has(FLAT[i].file));
   else if(favOnly) out = out.filter(i => isFav(FLAT[i].file));
   return out;
 }
@@ -2008,7 +2035,8 @@ function labelOf(key){
 }
 const NOFAV = "お気に入りがまだありません。曲名の右のハートを押して選んでください。";
 const NOTOP = "最上級のお気に入りがまだありません。ハートをもう一度押すと金になります。";
-function noneMsg(){ return topOnly ? NOTOP : favOnly ? NOFAV : "再生できる曲がありません。"; }
+function noneMsg(){ return noriOnly ? "この欄には、のりくんの最上級はありません。"
+  : topOnly ? NOTOP : favOnly ? NOFAV : "再生できる曲がありません。"; }
 
 function updateModes(){
   const cur = videoChain ? "video"
@@ -2024,11 +2052,12 @@ function updateModes(){
              : cur === "video" ? '<span class="pre">連続再生：</span>動画'
              : cur === "tiktok" ? '<span class="pre">連続再生：</span>TikTok'
              : '<span class="pre">連続再生：</span>' + shortName
-               + (topOnly ? '<span class="qgold">♥</span>' : favOnly ? "♥" : "");
+               + (noriOnly ? '<span class="qgold">★</span>'
+                  : topOnly ? '<span class="qgold">♥</span>' : favOnly ? "♥" : "");
   qBtn.innerHTML = `<span>${name}</span>` + SCHEV;
   qBtn.classList.toggle("active", cur !== null);
 
-  const on = { fav:favOnly, top:topOnly, shuffle:shuffleOn, loop:loopOn };
+  const on = { fav:favOnly, top:topOnly, nori:noriOnly, shuffle:shuffleOn, loop:loopOn };
   [...wList.children].forEach(li =>
     li.setAttribute("aria-selected", on[li.dataset.k] ? "true" : "false"));
   // 選んでいるものはマークで並べる（文字より短く収まる）
@@ -2335,16 +2364,22 @@ bindMenu(wBtn, wList, k => {
     applyLoop();
   }else if(k === "fav"){
     favOnly = !favOnly;
-    if(favOnly) topOnly = false;            // 「お気に入り」には金も入るので、両方は選べない
+    if(favOnly){ topOnly = false; noriOnly = false; }  // 「お気に入り」には金も入るので、両方は選べない
     showMode = favOnly ? "fav" : "all";     // 一覧の見え方もそろえる
     if(queueSec !== null) rebuildQueue();
     else if(favOnly) startSection("all");   // 何も流れていなければ、お気に入りを流しはじめる
   }else if(k === "top"){
     topOnly = !topOnly;
-    if(topOnly) favOnly = false;
+    if(topOnly){ favOnly = false; noriOnly = false; }
     showMode = topOnly ? "top" : "all";
     if(queueSec !== null) rebuildQueue();
     else if(topOnly) startSection("all");   // 何も流れていなければ、最上級を流しはじめる
+  }else if(k === "nori"){
+    noriOnly = !noriOnly;
+    if(noriOnly){ favOnly = false; topOnly = false; }
+    showMode = noriOnly ? "nori" : "all";
+    if(queueSec !== null) rebuildQueue();
+    else if(noriOnly) startSection("all");  // のりくんの選曲を流しはじめる
   }
   updateModes();
 }, true);
@@ -2640,6 +2675,7 @@ audio.addEventListener("timeupdate", () => {
    再生方法で「お気に入り」「最上級だけ」を選んだときは、一覧もそれに合わせる。
    対象は曲の3つの欄だけ。ミュージックビデオと TikTok にはハートが無いのでそのまま。 */
 function inFilter(file){
+  if(showMode === "nori") return NORI.has(file);
   if(showMode === "top") return tops.has(file);
   if(showMode === "fav") return isFav(file);
   return true;
@@ -4411,6 +4447,38 @@ const CAMPAIGNS = [
   /* お気に入りを押したあとにも数え直す */
   document.addEventListener("click", e => {
     if(e.target.closest && e.target.closest(".fav")) setTimeout(mark, 60);
+  });
+})();
+
+/* === 最上級の書き出し（のりくん用・一時的） === */
+(function(){
+  const btn = document.getElementById("expbtn");
+  if(!btn) return;
+  const ta  = document.getElementById("exptext");
+  const msg = document.getElementById("expmsg");
+  function titleOf(t){ return t.title + (t.sub ? " " + t.sub : ""); }
+  btn.addEventListener("click", () => {
+    const seen = new Set();
+    const top = [], fav = [];
+    FLAT.forEach(t => {
+      seen.add(t.file);
+      if(tops.has(t.file))      top.push(t.file + "\t" + titleOf(t));
+      else if(favs.has(t.file)) fav.push(t.file + "\t" + titleOf(t));
+    });
+    const other = [];
+    [...tops].forEach(f => { if(!seen.has(f)) other.push("最上級\t" + f); });
+    [...favs].forEach(f => { if(!seen.has(f) && !tops.has(f)) other.push("お気に入り\t" + f); });
+    let txt = "【最上級】" + top.length + "曲\n" + top.join("\n")
+            + "\n\n【お気に入り】" + fav.length + "曲\n" + fav.join("\n");
+    if(other.length) txt += "\n\n【曲以外】" + other.length + "件\n" + other.join("\n");
+    ta.value = txt; ta.hidden = false; msg.hidden = false;
+    ta.focus(); ta.select();
+    const ng = () => { msg.textContent = "下の枠の文字をすべて選んでコピーしてください。"; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(
+        () => { msg.textContent = "コピーしました（最上級 " + top.length + "曲）。貼り付けて送ってください。"; },
+        ng);
+    } else ng();
   });
 })();
 </script>
