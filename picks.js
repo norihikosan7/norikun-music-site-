@@ -1,6 +1,6 @@
 /* のりくんの最上級のお気に入り。
    曲を足したり入れ替えたりするときは、このファイルだけ差し替えればよい。
-   更新日 2026-12-19 / 55曲 */
+   更新日 2026-12-24 / 56曲 */
 window.NORIKUN_PICKS = [
   "borrowed-frame.mp3",
   "cybernetic-heaven.mp3",
@@ -53,6 +53,7 @@ window.NORIKUN_PICKS = [
   "crystal-memory.mp3",
   "pitiless-moon.mp3",
   "snow-lodge.mp3",
+  "silent-bells.mp3",
   "mystic-techno-pulse.mp3",
   "luminous-drift.mp3",
   "crystal-rhythm.mp3",
